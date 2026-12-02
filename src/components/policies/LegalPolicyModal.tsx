@@ -333,26 +333,30 @@ export const LegalPolicyModal: React.FC<LegalPolicyModalProps> = ({
                 </p>
               </div>
 
-              {/* Dấu Mộc Bộ Công Thương Thu Nhỏ */}
+              {/* V268: Mộc đỏ chính thức Đã thông báo Bộ Công Thương */}
               <a
                 href="https://online.gov.vn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 hover:bg-blue-100 transition-colors shadow-2xs group"
+                className="inline-flex items-center justify-center transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
                 title={isEn ? 'Ministry of Industry and Trade E-Commerce Portal' : 'Cổng thông tin Quản lý hoạt động Thương mại điện tử - Bộ Công Thương'}
+                aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc đỏ Đã thông báo Bộ Công Thương'}
               >
-                <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                  ✓
-                </div>
-                <div className="text-left">
-                  <div className="text-[10px] font-black uppercase text-blue-900 tracking-wider">
-                    {isEn ? 'REGISTERED' : 'ĐÃ THÔNG BÁO'}
-                  </div>
-                  <div className="text-[8.5px] font-bold text-blue-700">
-                    {isEn ? 'MINISTRY OF INDUSTRY & TRADE' : 'BỘ CÔNG THƯƠNG'}
-                  </div>
-                </div>
-                <ChevronRight className="w-3.5 h-3.5 text-blue-400 group-hover:translate-x-0.5 transition-transform" />
+                <img
+                  src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
+                  alt={isEn ? 'Notified to Ministry of Industry and Trade' : 'Đã thông báo Bộ Công Thương'}
+                  className="h-[38px] w-auto object-contain block"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.fallbackApplied) {
+                      img.dataset.fallbackApplied = 'true';
+                      img.src = '/da-thong-bao-bct.png';
+                    }
+                  }}
+                />
               </a>
             </div>
           </main>

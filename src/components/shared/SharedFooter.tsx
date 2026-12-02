@@ -82,30 +82,34 @@ export const SharedFooter: React.FC<SharedFooterProps> = ({
               />
             </div>
 
-            {/* Dấu mộc ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG - Nằm ngay cạnh Logo ở đầu Footer (Hình 1) */}
+            {/* V268: Mộc đỏ chính thức ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG - Nằm trang trọng cạnh Logo ở đầu Footer */}
             <a
               href="https://online.gov.vn"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#005baa]/60 bg-[#005baa]/25 hover:bg-[#005baa]/45 transition-all select-none shadow-xs group shrink-0"
+              className="inline-flex items-center justify-center transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
               title={
                 isEn
                   ? 'Registered E-Commerce Website with Ministry of Industry and Trade (Click to verify)'
                   : 'Website thương mại điện tử đã thông báo với Bộ Công Thương (Bấm để tra cứu cổng trực tuyến)'
               }
-              aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc Đã thông báo Bộ Công Thương'}
+              aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc đỏ Đã thông báo Bộ Công Thương'}
             >
-              <div className="w-5 h-5 rounded-full bg-[#005baa] border border-blue-200 flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
-                ✓
-              </div>
-              <div className="flex flex-col text-left leading-none">
-                <span className="text-[9px] font-black text-white tracking-wider uppercase">
-                  {t.moitAnnounced}
-                </span>
-                <span className="text-[7.5px] text-[#D4AF37] font-bold tracking-tight mt-0.5">
-                  {t.moitAgency}
-                </span>
-              </div>
+              <img
+                src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
+                alt={isEn ? 'Notified to Ministry of Industry and Trade' : 'Đã thông báo Bộ Công Thương'}
+                className="h-[38px] w-auto object-contain block"
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.dataset.fallbackApplied) {
+                    img.dataset.fallbackApplied = 'true';
+                    img.src = '/da-thong-bao-bct.png';
+                  }
+                }}
+              />
             </a>
           </div>
 
