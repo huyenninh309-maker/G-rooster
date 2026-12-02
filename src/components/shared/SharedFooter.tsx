@@ -82,23 +82,23 @@ export const SharedFooter: React.FC<SharedFooterProps> = ({
               />
             </div>
 
-            {/* V268: Mộc đỏ chính thức ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG - Nằm trang trọng cạnh Logo ở đầu Footer */}
+            {/* V268: Khung bảo vệ nền trắng bo góc 6px cho Mộc Bộ Công Thương - Cao 48px cân xứng Logo G-ROOSTER */}
             <a
               href="https://online.gov.vn"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
+              className="inline-flex items-center justify-center bg-[#FFFFFF] rounded-[6px] py-[5px] px-[12px] h-[48px] shadow-xs transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
               title={
                 isEn
                   ? 'Registered E-Commerce Website with Ministry of Industry and Trade (Click to verify)'
                   : 'Website thương mại điện tử đã thông báo với Bộ Công Thương (Bấm để tra cứu cổng trực tuyến)'
               }
-              aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc đỏ Đã thông báo Bộ Công Thương'}
+              aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc Đã thông báo Bộ Công Thương'}
             >
               <img
                 src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
                 alt={isEn ? 'Notified to Ministry of Industry and Trade' : 'Đã thông báo Bộ Công Thương'}
-                className="h-[38px] w-auto object-contain block"
+                className="h-full w-auto object-contain block"
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

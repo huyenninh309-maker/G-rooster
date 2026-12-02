@@ -333,19 +333,19 @@ export const LegalPolicyModal: React.FC<LegalPolicyModalProps> = ({
                 </p>
               </div>
 
-              {/* V268: Mộc đỏ chính thức Đã thông báo Bộ Công Thương */}
+              {/* V268: Khung bảo vệ nền trắng bo góc 6px cho Mộc Bộ Công Thương */}
               <a
                 href="https://online.gov.vn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
+                className="inline-flex items-center justify-center bg-[#FFFFFF] border border-stone-200 rounded-[6px] py-[5px] px-[12px] h-[48px] shadow-xs transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
                 title={isEn ? 'Ministry of Industry and Trade E-Commerce Portal' : 'Cổng thông tin Quản lý hoạt động Thương mại điện tử - Bộ Công Thương'}
-                aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc đỏ Đã thông báo Bộ Công Thương'}
+                aria-label={isEn ? 'Ministry of Industry and Trade Registered Badge' : 'Dấu mộc Đã thông báo Bộ Công Thương'}
               >
                 <img
                   src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png"
                   alt={isEn ? 'Notified to Ministry of Industry and Trade' : 'Đã thông báo Bộ Công Thương'}
-                  className="h-[38px] w-auto object-contain block"
+                  className="h-full w-auto object-contain block"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
